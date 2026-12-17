@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080f1e">
+<title>PulseWatch | Website Monitoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=6">
+<style>
+:root{--bg:#080f1e;--panel:#13243a;--border:#30455e;--text:#edf5ff;--muted:#9aafc9;--green:#2cdb9c;--red:#ff7686}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",sans-serif;line-height:1.6}
+body:before{content:"";position:absolute;top:0;left:0;right:0;height:750px;pointer-events:none;background:radial-gradient(ellipse at 20% 15%,#0b6a5733,transparent 48%),radial-gradient(ellipse at 85% 20%,#23518a30,transparent 45%)}
+.pw-wrap{position:relative;max-width:1200px;margin:auto;padding:0 25px}
+.pw-top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:92px}
+.pw-brand{color:white;font-size:23px;font-weight:800;text-decoration:none;letter-spacing:-1px}
+.pw-brand span{color:var(--green)}
+.pw-nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.pw-nav a{color:#c2d2e6;text-decoration:none;font-size:12px;font-weight:700}
+.pw-nav a:hover{color:var(--green)}
+.pw-btn{border:1px solid #15b98a;border-radius:11px;background:#0eaf80;color:white;padding:12px 18px;font:800 13px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.pw-btn:hover{background:#10c791;transform:translateY(-1px)}
+.pw-btn.ghost{background:#1b3048;border-color:#3a536e;color:#eaf5ff}
+.pw-btn.ghost:hover{background:#28425d}
+.pw-btn.big{width:100%;padding:15px}
+.pw-btn:disabled{opacity:.65;cursor:wait;transform:none}
+.pw-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(350px,.85fr);gap:clamp(35px,6vw,90px);align-items:center;padding:67px 0 65px}
+.pw-eyebrow{color:#5de5b5;text-transform:uppercase;font-size:11px;letter-spacing:.18em;font-weight:800}
+.pw-hero h1{font-size:clamp(37px,4.8vw,63px);line-height:1.13;letter-spacing:-2.4px;margin:17px 0 23px;font-weight:800}
+.pw-hero h1 em{font-style:normal;color:var(--green)}
+.pw-lead{font-size:15px;line-height:1.85;color:#aabed6;max-width:600px}
+.pw-ticks{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.pw-ticks span{font-size:11px;font-weight:700;color:#b9e8d8;background:#163a3b;border:1px solid #286354;border-radius:30px;padding:7px 11px}
+.pw-ticks span:before{content:"✓";color:#55e7b3;margin-right:7px}
+.pw-auth{padding:30px;background:linear-gradient(155deg,#192d45,#101d31);border:1px solid #36516b;border-radius:23px;box-shadow:0 30px 70px #0006}
+.pw-auth-kicker{font-size:11px;font-weight:800;color:#6de7bd;text-transform:uppercase;letter-spacing:.12em}
+.pw-auth h2{font-size:25px;line-height:1.3;letter-spacing:-.7px;margin:8px 0 8px}
+.pw-auth-desc{font-size:12px;color:#9fb4cd;margin:0 0 23px}
+.pw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#0d1a2d;border:1px solid #2c415a;border-radius:12px;padding:5px;margin-bottom:23px}
+.pw-tabs button{border:0;border-radius:9px;background:transparent;color:#9fb3ca;font:800 12px "Plus Jakarta Sans",sans-serif;padding:12px 8px;cursor:pointer}
+.pw-tabs button.on{background:#1d3f42;color:#68ecc0;box-shadow:0 2px 8px #0003}
+.pw-field{margin-bottom:17px}
+.pw-field label{display:block;font-size:12px;font-weight:700;color:#dce8f8;margin-bottom:8px}
+.pw-field input{width:100%;height:48px;background:#0e1b2e!important;border:1px solid #3a516c!important;border-radius:10px!important;padding:0 13px!important;color:white!important;font:500 13px "Plus Jakarta Sans",sans-serif!important;outline:none}
+.pw-field input:focus{border-color:#29d5a0!important;box-shadow:0 0 0 3px #1aaf8525}
+.pw-field input::placeholder{color:#7289a4}
+.pw-password{display:flex;position:relative}
+.pw-password input{padding-right:75px!important}
+.pw-password button{position:absolute;right:8px;top:7px;bottom:7px;border:0;background:#21364e;color:#d4e6f8;border-radius:7px;font:700 11px "Plus Jakarta Sans",sans-serif;padding:0 12px;cursor:pointer}
+.pw-error{min-height:18px;color:#ff9da8;font-size:12px;margin:0 0 10px}
+.pw-auth-note{color:#839ab6;font-size:11px;text-align:center;margin:17px 0 0}
+.pw-preview{border:1px solid #2e445e;border-radius:20px;background:#101e31;overflow:hidden;box-shadow:0 24px 60px #0004;margin:10px 0 85px}
+.pw-preview-head{display:flex;gap:7px;align-items:center;padding:15px 20px;background:#192c43;border-bottom:1px solid #31465e}
+.pw-preview-head i{width:9px;height:9px;background:#fb7c84;border-radius:50%}
+.pw-preview-head i:nth-child(2){background:#ffca67}.pw-preview-head i:nth-child(3){background:#3addab}
+.pw-preview-head span{margin-left:13px;color:#a8bdd5;font:11px "JetBrains Mono",monospace}
+.pw-preview-row{display:grid;grid-template-columns:1fr 90px minmax(150px,1.4fr);gap:20px;align-items:center;padding:20px 25px;border-bottom:1px solid #283e56}
+.pw-preview-row:last-child{border-bottom:0}
+.pw-preview-row b{display:block;font-size:13px}.pw-preview-row small{display:block;color:#8fa5c0;font-size:11px;margin-top:4px}
+.pw-preview-row em{color:#4fe5b0;font:700 13px "JetBrains Mono",monospace;font-style:normal}
+.pw-preview-row em.warn{color:#ffc06a}
+.pw-preview-row .strip{margin:0;max-width:100%}
+.pw-section{padding:30px 0 75px;scroll-margin-top:35px}
+.pw-section h2{font-size:clamp(26px,3vw,36px);letter-spacing:-1px;text-align:center;margin:0 0 10px}
+.pw-section-sub{text-align:center;color:#9eb3cc;font-size:14px;margin:0 0 34px}
+.pw-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pw-feature{padding:25px;border-radius:17px;background:#13243a;border:1px solid #2d435c}
+.pw-feature svg{width:26px;height:26px;fill:none;stroke:#58e6b5;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.pw-feature b{display:block;font-size:14px;margin-bottom:8px}
+.pw-feature span{color:#a0b5cd;font-size:12px;line-height:1.8}
+.pw-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+.pw-step{padding:24px;background:#122238;border:1px solid #2d435c;border-radius:16px}
+.pw-step:before{counter-increment:step;content:"0" counter(step);display:block;color:#52dfb1;font:800 21px "JetBrains Mono",monospace;margin-bottom:17px}
+.pw-step b{display:block;font-size:14px;margin-bottom:8px}.pw-step span{color:#a3b6cf;font-size:12px}
+.pw-cta{margin:10px 0 65px;padding:40px 25px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#16755d35,transparent 75%),#14273d;border:1px solid #355b63;border-radius:20px}
+.pw-cta h2{font-size:29px;margin:0 0 10px}.pw-cta p{color:#a6bad2;font-size:13px;margin-bottom:23px}
+.pw-footer{padding:22px 0 30px;border-top:1px solid #273c54;text-align:center;color:#8198b3;font-size:11px}
+@media(max-width:900px){.pw-hero{grid-template-columns:1fr;padding:35px 0 45px;gap:35px}.pw-auth{max-width:560px;width:100%;margin:auto}.pw-features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.pw-wrap{padding:0 15px}.pw-top{padding:14px 0;align-items:flex-start}.pw-nav{gap:10px;justify-content:flex-end}.pw-nav a[href="#features"],.pw-nav a[href="#how"]{display:none}.pw-nav .pw-btn{padding:9px 10px;font-size:10px}.pw-brand{font-size:19px}.pw-hero h1{letter-spacing:-1.4px}.pw-auth{padding:22px}.pw-features,.pw-steps{grid-template-columns:1fr}.pw-preview-row{grid-template-columns:1fr 65px;gap:10px}.pw-preview-row>div:last-child{grid-column:1/-1}.pw-preview{margin-bottom:45px}.pw-cta h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pw-btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="pw-wrap">
+<header class="pw-top">
+  <a class="pw-brand" href="index.html">Pulse<span>Watch</span></a>
+  <nav class="pw-nav" aria-label="Main navigation">
+    <a href="#features">Features</a><a href="#how">How it works</a>
+    <a class="pw-btn ghost" href="#auth" id="ni">Sign in</a>
+    <a class="pw-btn" href="#auth" id="nu">Get started free</a>
+  </nav>
+</header>
+<main>
+<section class="pw-hero" id="auth">
+  <div>
+    <div class="pw-eyebrow">Real-time uptime monitoring</div>
+    <h1>Know the moment your site <em>goes down.</em></h1>
+    <p class="pw-lead">PulseWatch checks your websites around the clock, confirms a failure before it raises the alarm, and tells you by email when something breaks and when it recovers.</p>
+    <div class="pw-ticks"><span>Free to use</span><span>Checks every 30 seconds</span><span>3-check confirmation</span></div>
+  </div>
+  <form class="pw-auth" id="f">
+    <div class="pw-auth-kicker">Your monitoring workspace</div>
+    <h2 id="authHeading">Welcome back</h2>
+    <p class="pw-auth-desc" id="authDesc">Sign in to see your monitors and incident history.</p>
+    <div class="pw-tabs" role="group" aria-label="Account mode">
+      <button type="button" id="t1" class="on" aria-pressed="true">Sign in</button>
+      <button type="button" id="t2" aria-pressed="false">Create account</button>
+    </div>
+    <div class="pw-field" id="nm" hidden><label for="n">Your name</label><input id="n" maxlength="60" autocomplete="name" placeholder="Your full name"></div>
+    <div class="pw-field"><label for="e">Email address</label><input id="e" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+    <div class="pw-field"><label for="p">Password</label>
+      <div class="pw-password"><input id="p" type="password" required minlength="6" autocomplete="current-password" placeholder="Enter your password"><button type="button" id="showPassword" aria-label="Show password">Show</button></div>
+    </div>
+    <div class="pw-error" id="err" role="alert" aria-live="polite"></div>
+    <button class="pw-btn big" id="go" type="submit">Sign in</button>
+    <p class="pw-auth-note">Secure account access • Monitor your services in one place</p>
+  </form>
+</section>
+<section class="pw-preview" aria-label="Sample dashboard">
+  <div class="pw-preview-head"><i></i><i></i><i></i><span>PulseWatch / Sample monitors</span></div>
+  <div class="pw-preview-row"><div><b>Portfolio</b><small>portfolio.dev</small></div><em>100%</em><div id="p1"></div></div>
+  <div class="pw-preview-row"><div><b>Shop API</b><small>api.shop.example</small></div><em>99.98%</em><div id="p2"></div></div>
+  <div class="pw-preview-row"><div><b>Blog</b><small>blog.example.com</small></div><em class="warn">97.40%</em><div id="p3"></div></div>
+</section>
+<section class="pw-section" id="features">
+  <h2>Everything you need to stay online</h2><p class="pw-section-sub">Simple monitoring that does the important things well.</p>
+  <div class="pw-features">
+    <div class="pw-feature"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"/></svg><b>Confirmed downtime</b><span>A site is marked down only after three failed checks in a row.</span></div>
+    <div class="pw-feature"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b>Live dashboard</b><span>Track website status, uptime and response times as checks complete.</span></div>
+    <div class="pw-feature"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 100 14 7 7 0 000-14z M21 21l-5-5"/></svg><b>Keyword checks</b><span>Verify that a page loads and contains the expected text.</span></div>
+    <div class="pw-feature"><svg viewBox="0 0 24 24"><path d="M6 11h12v9H6z M8 11V8a4 4 0 018 0v3"/></svg><b>SSL expiry alerts</b><span>Receive warnings when a certificate is nearing expiration.</span></div>
+    <div class="pw-feature"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/></svg><b>Public status page</b><span>Share one link to show users which services are running.</span></div>
+    <div class="pw-feature"><svg viewBox="0 0 24 24"><path d="M4 19V5 M4 19h16 M8 15l3-4 3 2 5-7"/></svg><b>History and incidents</b><span>Explore response charts, uptime bars and incident records.</span></div>
+  </div>
+</section>
+<section class="pw-section" id="how">
+  <h2>Up and running in three steps</h2><p class="pw-section-sub">Start monitoring without complex setup.</p>
+  <div class="pw-steps">
+    <div class="pw-step"><b>Add your website</b><span>Paste a URL and choose how often to check it.</span></div>
+    <div class="pw-step"><b>We check it continuously</b><span>Failures are confirmed three times before the site is declared down.</span></div>
+    <div class="pw-step"><b>Get notified</b><span>Receive an email when an outage is detected and when the site recovers.</span></div>
+  </div>
+</section>
+<section class="pw-cta"><h2>Stop finding out from your users.</h2><p>Create an account and add your first monitor in minutes.</p><a class="pw-btn" href="#auth" id="cta">Get started free</a></section>
+</main>
+<footer class="pw-footer">PulseWatch · Built with Spring Boot and MySQL</footer>
+</div>
+<script src="site.js?v=6"></script>
+<script>
+if(localStorage.getItem('pw_token'))location.replace('app.html');
+let reg=false;
+function mode(r){
+  reg=r;
+  $('#t1').className=r?'':'on';
+  $('#t2').className=r?'on':'';
+  $('#t1').setAttribute('aria-pressed',String(!r));
+  $('#t2').setAttribute('aria-pressed',String(r));
+  $('#nm').hidden=!r;
+  $('#n').required=r;
+  $('#go').textContent=r?'Create account':'Sign in';
+  $('#authHeading').textContent=r?'Create your account':'Welcome back';
+  $('#authDesc').textContent=r?'Start tracking your websites in minutes.':'Sign in to see your monitors and incident history.';
+  $('#p').autocomplete=r?'new-password':'current-password';
+  $('#err').textContent='';
+}
+$('#t1').onclick=()=>mode(false);
+$('#t2').onclick=()=>mode(true);
+$('#ni').onclick=()=>mode(false);
+$('#nu').onclick=$('#cta').onclick=()=>mode(true);
+$('#showPassword').onclick=()=>{
+  const p=$('#p'),visible=p.type==='text';
+  p.type=visible?'password':'text';
+  $('#showPassword').textContent=visible?'Show':'Hide';
+  $('#showPassword').setAttribute('aria-label',visible?'Show password':'Hide password');
+};
+const mk=a=>Array.from({length:60},(_,i)=>!a.includes(i));
+$('#p1').innerHTML=strip(mk([]));
+$('#p2').innerHTML=strip(mk([23]));
+$('#p3').innerHTML=strip(mk([12,13,41,42,43]));
+$('#f').onsubmit=async e=>{
+  e.preventDefault();
+  $('#err').textContent='';
+  $('#go').disabled=true;
+  $('#go').textContent=reg?'Creating account...':'Signing in...';
+  try{
+    const body=reg
+      ?{name:$('#n').value,email:$('#e').value,password:$('#p').value}
+      :{email:$('#e').value,password:$('#p').value};
+    const s=await api(reg?'/auth/register':'/auth/login',{method:'POST',body:JSON.stringify(body)});
+    localStorage.setItem('pw_token',s.token);
+    localStorage.setItem('pw_name',s.name);
+    localStorage.setItem('pw_uid',s.uid);
+    location.href='app.html';
+  }catch(err){
+    $('#err').textContent=err.message||'Something went wrong. Please try again.';
+    $('#go').disabled=false;
+    $('#go').textContent=reg?'Create account':'Sign in';
+  }
+};
+</script>
+</body>
+</html>

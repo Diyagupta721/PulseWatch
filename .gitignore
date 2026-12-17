@@ -1,0 +1,11 @@
+
+target/
+.idea/
+*.iml
+
+# Ignore local environment files
+.env
+.env.*
+
+# Allow a safe environment variable template
+!.env.example
